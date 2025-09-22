@@ -1,0 +1,170 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For You — A Letter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #fff5f8;
+      --bg2: #fffaf0;
+      --accent: #ff6b9a;
+      --muted: #6b6b6b;
+      --card: rgba(255,255,255,0.9);
+      --shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(circle at 10% 20%, var(--bg1), var(--bg2));
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }.container{
+  width:100%;
+  max-width:920px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,250,250,0.92));
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+}
+
+header{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin-bottom:18px;
+}
+.logo-heart{
+  width:68px;
+  height:68px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ffdce6,#ff9fc4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;color:white;box-shadow:0 6px 16px rgba(255,105,150,0.18);
+}
+h1{
+  margin:0;font-family:'Playfair Display', serif;font-size:26px;color:#b21e56;
+}
+p.lead{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+.card{
+  background:var(--card);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  margin-top:18px;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+  margin:8px 0 14px;
+}
+.gallery img{
+  width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer;display:block;transition:transform .25s ease;
+}
+.gallery img:hover{transform:scale(1.03)}
+
+.letter{
+  padding:8px 4px 0;
+  font-size:16px;line-height:1.6;color:#333;
+}
+.signature{
+  margin-top:18px;font-weight:600;color:#b21e56;font-size:18px;
+}
+
+footer{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
+.btn{
+  padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,#ff7aa0,#ff4d7a);color:white;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,77,122,0.18);
+}
+.muted{color:var(--muted);font-size:13px}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:1200}
+.lightbox img{max-width:92%;max-height:86%;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+.lightbox.show{display:flex}
+
+/* print styles */
+@media print{
+  body{background:transparent;padding:0}
+  .container{box-shadow:none;border-radius:0;padding:0}
+  .logo-heart, footer, .gallery img{page-break-inside:avoid}
+}
+
+/* Responsive tweaks */
+@media (max-width:480px){
+  header{gap:12px}
+  .logo-heart{width:56px;height:56px;font-size:26px}
+  h1{font-size:20px}
+  .gallery img{height:120px}
+}
+
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="logo-heart">❤</div>
+      <div>
+        <h1>For my love</h1>
+        <p class="lead">Five moments. One heart. — Replace the images with your photos inside the <code>photos/</code> folder.</p>
+      </div>
+    </header><section class="card">
+  <div class="gallery" aria-label="our photos">
+    <!-- Replace the src with your own image paths (e.g. photos/photo1.jpg). Keep names or update both the src and the alt text. -->
+    <img src="photo1.jpg" alt="Us - memory 1" data-full="photo1.jpg">
+    <img src="photo2.jpeg" alt="Us - memory 2" data-full="photo2.jpeg">
+    <img src="photo3.jpeg" alt="Us - memory 3" data-full="photo3.jpg">
+    <img src="photo4.jpeg" alt="Us - memory 4" data-full="photo4.jpeg">
+    <img src="photo5.jpeg" alt="Us - memory 5" data-full="photo5.jpeg">
+  </div>
+
+  <article class="letter">
+    <p>My dearest,</p>
+    <p>Every time I look at these photos I remember the little things — the way you laugh at the small jokes, how your hand finds mine without looking, and how every day with you feels like the best day. These five pictures are small chapters of the story I hope never ends.</p>
+    <p>I wanted to give you something simple but true: a note that says thank you for being you. Thank you for the patience you give, the light you bring, and every quiet moment that turned into a memory. I love you more than words in a single letter can hold.</p>
+
+    <p class="signature">Always yours,<br>— &lt;Your Name&gt;</p>
+  </article>
+
+  <footer>
+    <div class="muted">Tip: Save this file as <code>LoveLetter.html</code> and put your pics in a folder called <code>photos</code> next to it.</div>
+    <div>
+      <button class="btn" id="printBtn">Print / Save as PDF</button>
+    </div>
+  </footer>
+</section>
+
+  </div>  <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="Expanded photo">
+  </div>  <script>
+    // Simple lightbox
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        lbImg.src = img.dataset.full || img.src;
+        lb.classList.add('show');
+        lb.setAttribute('aria-hidden', 'false');
+      });
+    });
+    document.getElementById('lightbox').addEventListener('click', () => {
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('show');
+      lb.setAttribute('aria-hidden', 'true');
+    });
+
+    // print button
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+  </script></body>
+</html>
